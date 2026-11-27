@@ -1,0 +1,82 @@
+/* Auth theme overrides for Vocab Adventure */
+
+/* Fredoka font application helper */
+.auth-fredoka {
+    font-family: var(--font-fredoka), system-ui, sans-serif;
+}
+
+/* Fun floating animation */
+@keyframes auth-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes auth-bounce-gentle {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes auth-wiggle {
+    0%,
+    100% {
+        transform: rotate(-2deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+.auth-float {
+    animation: auth-float 4s ease-in-out infinite;
+}
+
+.auth-bounce {
+    animation: auth-bounce-gentle 2.5s ease-in-out infinite;
+}
+
+.auth-wiggle {
+    animation: auth-wiggle 3s ease-in-out infinite;
+}
+
+/* 3D button press states */
+.auth-btn-3d {
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.auth-btn-3d:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 #0d1e56,
+        0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Hide scrollbar on auth layout */
+.auth-layout {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.auth-layout::-webkit-scrollbar {
+    display: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .auth-float,
+    .auth-bounce,
+    .auth-wiggle {
+        animation: none;
+    }
+}
